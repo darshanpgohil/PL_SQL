@@ -1,0 +1,13 @@
+DECLARE
+	n NUMBER(3);
+BEGIN
+	DBMS_OUTPUT.PUT_LINE('Enter The Number : ');
+	n := &n;	
+
+	IF MOD(n,2) = 0 THEN
+		DBMS_OUTPUT.PUT_LINE(n || ' Even Number');
+	ELSE
+		DBMS_OUTPUT.PUT_LINE(n || ' Odd Number');
+	END IF;
+END;
+/

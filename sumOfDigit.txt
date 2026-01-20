@@ -1,0 +1,16 @@
+DECLARE
+	n NUMBER(10);
+	sumOfDigit NUMBER(10);
+BEGIN
+	n := &n;
+	sumOfDigit := 0;	
+
+	WHILE n > 0 LOOP
+		sumOfDigit := sumOfDigit + MOD(n,10);
+		n := TRUNC(n/10);
+	END LOOP;
+
+	DBMS_OUTPUT.PUT_LINE(' Sum Of Digit : ' || sumOfDigit);
+
+END;
+/

@@ -1,0 +1,32 @@
+q-21 :  select ename from emp where ename like 'S____' AND LENGTH(ename)=5;
+
+ENAME
+----------
+SMITH
+SCOTT
+
+q-22 : select ename from emp where ename like '__r_';
+
+no rows selected
+
+
+
+
+
+DECLARE 
+	vENAME EMP.ENAME%TYPE;
+	vHIREDATE EMP.HIREDATE%TYPE;
+
+	CURSOR CEMP IS SELECT ENAME,HIREDATE FROM EMP WHERE HIREDATE LIKE '%-JAN-%';
+
+BEGIN
+	OPEN CEMP;
+	FETCH CEMP INTO vENAME,vHIREDATE;
+
+	DBMS_OUTPUT.PUT_LINE(' ENAME HIREDATE');
+	
+	DBMS_OUTPUT.PUT_LINE(vENAME || ' ' || vHIREDATE);
+
+END;
+/
+ 

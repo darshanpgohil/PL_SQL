@@ -1,0 +1,8 @@
+DECLARE
+
+BEGIN
+	
+	DBMS_OUTPUT.PUT_LINE('Mahadev');
+
+END;
+/

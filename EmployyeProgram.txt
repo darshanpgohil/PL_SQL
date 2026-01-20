@@ -1,0 +1,43 @@
+CREATE TABLE EMPLOYEE17(
+	EMPNO NUMBER(3),
+	ENAME VARCHAR2(20),
+	Esal NUMBER(7,2)
+);
+
+Table created.
+
+SQL> DESC EMPLOYEE17;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ EMPNO                                              NUMBER(3)
+ ENAME                                              VARCHAR2(20)
+ ESAL                                               NUMBER(7,2)
+
+INSERT INTO EMPLOYEE17 (EMPNO,ENAME,ESAL) VALUES (1,'Darshan',10);
+INSERT INTO EMPLOYEE17 (EMPNO,ENAME,ESAL) VALUES (2,'Hardik',20);
+INSERT INTO EMPLOYEE17 (EMPNO,ENAME,ESAL) VALUES (3,'Ayush bhai',30);
+INSERT INTO EMPLOYEE17 (EMPNO,ENAME,ESAL) VALUES (4,'Ashvin',40);
+INSERT INTO EMPLOYEE17 (EMPNO,ENAME,ESAL) VALUES (5,'System',50);
+
+SELECT * FROM EMPLOYEE17;
+
+     EMPNO ENAME                      ESAL
+---------- -------------------- ----------
+         1 Darshan                      10
+         2 Hardik                       20
+         3 Ayush bhai                   30
+         4 Ashvin                       40
+         5 System                       50
+
+DECLARE
+	vEMPNO NUMBER(3);
+	vENAME VARCHAR2(20);
+	vSAL NUMBER(7,2);
+BEGIN
+	SELECT EMPNO,ENAME,ESAL INTO vEMPNO,vENAME,vSAL FROM EMPLOYEE17 WHERE EMPNO = &EMPNO;
+
+DBMS_OUTPUT.PUT_LINE('EMPNO ENAME ESAL');
+DBMS_OUTPUT.PUT_LINE(vEMPNO || ' ' || vENAME || ' ' || vSAL);
+
+END;
+/

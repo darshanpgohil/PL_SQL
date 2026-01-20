@@ -1,0 +1,17 @@
+DECLARE 
+	x NUMBER;
+	y NUMBER;
+
+BEGIN
+	x := &x;
+	y := &y;
+	
+	x := x + y;
+	y := x - y;
+	x := x - y;
+
+	DBMS_OUTPUT.PUT_LINE(' VALUE OF X : ' || x);
+	DBMS_OUTPUT.PUT_LINE(' VALUE OF Y : ' || y);
+
+END;
+/

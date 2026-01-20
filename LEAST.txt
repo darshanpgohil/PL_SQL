@@ -1,0 +1,12 @@
+DECLARE
+	no1 NUMBER(10);
+	no2 NUMBER(10);
+	no3 NUMBER(10);
+BEGIN
+	no1 := &no1;
+	no2 := &no2;
+	no3 := &no3;
+
+	DBMS_OUTPUT.PUT_LINE(LEAST(no1,no2,no3) || ' Is Minimum');
+END;
+/

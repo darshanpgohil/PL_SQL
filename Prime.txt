@@ -1,0 +1,21 @@
+DECLARE
+	n NUMBER(10);
+	cnt NUMBER(10);
+BEGIN
+	n := &n;
+	cnt := 0;
+	
+	FOR i IN 2..n
+	LOOP
+		IF MOD(n,i)=0 THEN
+			cnt := cnt + 1;
+		END IF;
+	END LOOP;
+
+	IF cnt = 1 THEN	 
+		DBMS_OUTPUT.PUT_LINE(n || ' Prime Number');
+	ELSE 
+		DBMS_OUTPUT.PUT_LINE(n || ' Non Prime Number');
+	END IF;
+END;
+/

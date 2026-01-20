@@ -1,0 +1,12 @@
+DECLARE 
+	no1 NUMBER(5);
+	no2 NUMBER(5);
+	no3 NUMBER(5);
+BEGIN
+	no1 := &no1;
+	no2 := &no2;
+	no3 := &no3;
+
+	DBMS_OUTPUT.PUT_LINE( GREATEST(no1,no2,no3) || ' Is Maximum Number');
+END;
+/

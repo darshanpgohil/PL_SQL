@@ -1,0 +1,22 @@
+DECLARE 
+	a NUMBER(10);
+	b NUMBER(10);
+BEGIN
+	DBMS_OUTPUT.PUT_LINE(' Enter The Start Value : ');
+	
+	a := &a;
+
+	DBMS_OUTPUT.PUT_LINE(' Enter The End Value : ');
+	
+	b := &b;
+
+	FOR i IN a..b
+	LOOP
+		IF MOD(i,2)=0 THEN
+			DBMS_OUTPUT.PUT_LINE(i || ' Even Number');
+		ELSE
+			DBMS_OUTPUT.PUT_LINE(i || ' Odd Number');
+		END IF;
+	END LOOP;
+END;
+/

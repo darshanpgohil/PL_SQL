@@ -1,0 +1,12 @@
+DECLARE 
+	I NUMBER(3);
+BEGIN
+	I:=0;
+	
+	WHILE I<=100
+	LOOP
+		DBMS_OUTPUT.PUT_LINE(I);
+		I:= I + 2;
+	END LOOP;
+END;
+/

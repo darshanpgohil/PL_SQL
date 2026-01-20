@@ -1,0 +1,22 @@
+DECLARE 
+	n NUMBER := &n;
+	temp NUMBER := 0;
+	rem NUMBER := 0;
+	digit NUMBER := 0;
+BEGIN
+	temp := n;
+	WHILE temp > 0 LOOP
+		digit := MOD(temp,10);
+		rem := rem * 10 + digit;
+		temp := TRUNC(temp/10);
+	END LOOP;
+	
+	IF rem = n THEN
+		DBMS_OUTPUT.PUT_LINE(n || ' Palindrom Number');
+	ELSE
+		DBMS_OUTPUT.PUT_LINE(n || ' Not A Palindrom Number');
+	END IF;
+
+END;
+/	
+	

@@ -1,0 +1,107 @@
+CREATE TABLE STUDENT17
+(
+	RNO NUMBER(3),
+	NAME VARCHAR2(50),
+	COURSE VARCHAR2(50)
+);
+
+Table created.
+
+SQL> DESC STUDENT17;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ RNO                                                NUMBER(3)
+ NAME                                               VARCHAR2(50)
+ COURSE                                             VARCHAR2(50)
+
+ALTER TABLE STUDENT17 ADD(SUB1 NUMBER(5));
+ALTER TABLE STUDENT17 ADD(SUB2 NUMBER(5));
+ALTER TABLE STUDENT17 ADD(SUB3 NUMBER(5));
+
+Table altered.
+
+SQL> DESC STUDENT17
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ RNO                                                NUMBER(3)
+ NAME                                               VARCHAR2(50)
+ COURSE                                             VARCHAR2(50)
+ SUB1                                               NUMBER(5)
+ SUB2                                               NUMBER(5)
+ SUB3                                               NUMBER(5)
+
+INSERT INTO STUDENT17 (RNO,NAME,COURSE) VALUES (1,'Darshan','BCA');
+INSERT INTO STUDENT17 (RNO,NAME,COURSE) VALUES (2,'Hardik','BCA');
+INSERT INTO STUDENT17 (RNO,NAME,COURSE) VALUES (3,'Ayush','BSC');
+INSERT INTO STUDENT17 (RNO,NAME,COURSE) VALUES (4,'Ashvin','BCOM');
+INSERT INTO STUDENT17 (RNO,NAME,COURSE) VALUES (5,'Vipul','BA');
+
+UPDATE STUDENT17 SET SUB1 = 100, SUB2 = 100,SUB3 = 100 WHERE RNO = 1;
+UPDATE STUDENT17 SET SUB1 = 99, SUB2 = 99,SUB3 = 99 WHERE RNO = 2;
+UPDATE STUDENT17 SET SUB1 = 98, SUB2 = 98,SUB3 = 98 WHERE RNO = 3;
+UPDATE STUDENT17 SET SUB1 = 97, SUB2 = 97,SUB3 = 97 WHERE RNO = 4;
+UPDATE STUDENT17 SET SUB1 = 96, SUB2 = 96,SUB3 = 96 WHERE RNO = 5;
+
+INSERT INTO STUDENT17 (RNO,NAME,COURSE,SUB1,SUB2,SUB3) VALUES (6,'Xyz','Ba',17,24,100);
+
+DECLARE 
+	vRNO NUMBER(3);
+	vNAME VARCHAR2(50);
+	vCOURSE VARCHAR2(50);
+	vSUB1 NUMBER(5);
+	vSUB2 NUMBER(5);
+	vSUB3 NUMBER(5);
+	vTOTAL NUMBER(5);
+	vPER NUMBER(5,2);
+	vRESULT VARCHAR2(5);
+	vGRADE CHAR(1);
+BEGIN
+	SELECT RNO,NAME,COURSE,SUB1,SUB2,SUB3,SUB1+SUB2+SUB3 INTO vRNO,vNAME,vCOURSE,vSUB1,vSUB2,vSUB3,vTOTAL FROM STUDENT17 WHERE RNO = &RNO;
+
+vPER := vTOTAL / 3;
+
+IF vSUB1 >= 40 AND vSUB2 >= 40 AND vSUB3 >= 40 THEN
+	
+	IF vPER > 80 AND vPER <=100 THEN
+		vGRADE := 'A';
+
+	ELSIF vPER > 70 AND vPER <=80 THEN
+		vGRADE := 'B';
+
+	ELSIF vPER > 60 AND vPER <= 70 THEN
+		vGRADE := 'C';
+
+	ELSIF vPER > 50 AND vPER <= 60 THEN
+		vGRADE := 'D';
+
+	ELSIF vPER >=41 AND vPER <= 50 THEN
+		vGRADE := 'E';
+
+	ELSE 
+		vGRADE := '-';
+	END IF;
+
+	vRESULT := 'PASS';
+
+
+ELSE
+	vPER := 0.0;
+	vGRADE := '-';
+	vRESULT := 'FAIL';
+
+END IF;
+
+DBMS_OUTPUT.PUT_LINE('Rno : ' || vRNO);
+DBMS_OUTPUT.PUT_LINE('Name : ' || vNAME);
+DBMS_OUTPUT.PUT_LINE('Course : ' || vCOURSE);
+DBMS_OUTPUT.PUT_LINE('Sub1 : ' || vSUB1);
+DBMS_OUTPUT.PUT_LINE('Sub2 : ' || vSUB2);
+DBMS_OUTPUT.PUT_LINE('Sub3 : ' || vSUB3);
+DBMS_OUTPUT.PUT_LINE('Total : ' || vTOTAL);
+DBMS_OUTPUT.PUT_LINE('Per : ' || vPER);
+DBMS_OUTPUT.PUT_LINE('Grade : ' || vGRADE);
+DBMS_OUTPUT.PUT_LINE('Result : ' || vRESULT);
+
+
+END;
+/
